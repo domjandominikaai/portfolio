@@ -1,0 +1,20 @@
+.portfolio-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  margin-bottom: 3rem;
+  border-left: 4px solid var(--accent-blue);
+  padding-left: 1rem;
+}
+
+.projects-grid {
+  display: grid;
+  // Automatikusan alkalmazkodik a képernyőmérethez (Responsive)
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}

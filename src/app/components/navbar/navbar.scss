@@ -1,0 +1,106 @@
+.navbar {
+  position: fixed;
+  top: 1.5rem; // Elmozdítjuk a tetejétől, hogy "lebegjen"
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  z-index: 1000;
+  
+  // Glassmorphism hatás
+  background: rgba(11, 15, 25, 0.7); 
+  backdrop-filter: blur(12px); // Elhomályosítja a hátteret alatta
+  -webkit-backdrop-filter: blur(12px);
+  
+  // Vékony, elegáns szegély
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px; // Teljesen lekerekített "kapszula" forma
+  padding: 0.7rem 2rem;
+  transition: all 0.4s ease;
+
+  &:hover {
+    border-color: rgba(56, 189, 248, 0.3); // Halvány kék izzás hoverre
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .logo-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-blue);
+  }
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+
+  a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+
+    &:hover, &.active {
+      color: #fff;
+    }
+
+    // Aktív állapot jelölő (opcionális kis pötty alul)
+    &.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+    }
+  }
+
+  // Kiemelt kapcsolat gomb a navbaron belül
+  .nav-cta {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-blue);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+
+    &:hover {
+      background: var(--accent-blue);
+      color: #000;
+      border-color: var(--accent-blue);
+    }
+  }
+}
+
+// Reszponzivitás: mobilon kicsit másképp mutasson
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; // Itt később egy hamburger menüt érdemes csinálni
+  }
+}

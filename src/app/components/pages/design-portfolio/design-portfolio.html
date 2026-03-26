@@ -1,0 +1,39 @@
+<div class="portfolio-container">
+  <div class="ambient-glow"></div>
+
+  <header class="hero-section reveal">
+    <span class="breadcrumb">Vizuális Portfólió / 2026</span>
+    <h1 class="main-title">GRAPHIC <span>DESIGN</span></h1>
+    <p class="intro-text">
+      Vizuális kísérletek, ahol a dither-textúrák és a modern tipográfia találkozik a funkcionális esztétikával.
+    </p>
+  </header>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" *ngFor="let project of designProjects">
+      <div class="image-wrapper">
+        <img [src]="project.image_url" [alt]="project.title">
+        
+        <div class="hover-overlay">
+          <div class="overlay-content">
+            <span class="project-cat">{{ project.category }}</span>
+            <h3>{{ project.title }}</h3>
+            <div class="tech-list">
+               <span *ngFor="let tech of project.technologies">{{ tech }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loader" *ngIf="designProjects.length === 0">
+    <p>Munkák betöltése...</p>
+  </div>
+
+  <footer class="portfolio-footer reveal">
+    <a routerLink="/" class="back-btn">
+      <span class="arrow">←</span> Vissza a főoldalra
+    </a>
+  </footer >
+</div>

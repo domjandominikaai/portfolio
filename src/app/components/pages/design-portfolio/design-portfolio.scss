@@ -1,0 +1,151 @@
+/* --- Változók (Helyben, hogy ne legyen hiba) --- */
+$bg: #030303;
+$primary: #5eead4;
+$accent-red: #ff4d4d;
+$white: #ffffff;
+$secondary: #94a3b8;
+
+.portfolio-container {
+  background-color: $bg;
+  min-height: 100vh;
+  padding: 140px 8% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Finom vörös izzás a háttérben */
+.ambient-glow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba($accent-red, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-section {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 80px;
+
+  .breadcrumb {
+    color: $accent-red;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .main-title {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 950;
+    line-height: 0.9;
+    margin: 20px 0;
+    letter-spacing: -4px;
+    
+    span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba($white, 0.2);
+    }
+  }
+
+  .intro-text {
+    max-width: 500px;
+    color: $secondary;
+    line-height: 1.6;
+    font-size: 1.1rem;
+  }
+}
+
+/* Galéria Elrendezés */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.image-wrapper {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba($white, 0.05);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  /* Overlay megjelenése hoverre */
+  .hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($bg, 0.9) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &:hover {
+    img { transform: scale(1.05); }
+    .hover-overlay { opacity: 1; }
+  }
+}
+
+.overlay-content {
+  .project-cat {
+    color: $accent-red;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  h3 { margin: 10px 0; font-size: 1.5rem; }
+  
+  .tech-list {
+    display: flex;
+    gap: 10px;
+    span {
+      font-size: 0.65rem;
+      border: 1px solid rgba($white, 0.2);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+  }
+}
+
+.portfolio-footer {
+  margin-top: 100px;
+  text-align: center;
+
+  .back-btn {
+    color: $white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+    
+    &:hover {
+      color: $accent-red;
+      .arrow { transform: translateX(-10px); }
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+  }
+}
+
+/* Mobilos nézet */
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .portfolio-container { padding-top: 100px; }
+}

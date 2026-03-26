@@ -1,0 +1,28 @@
+<div class="card-container">
+  <div class="image-wrapper">
+    <img [src]="project.thumbnail" [alt]="project.title" loading="lazy">
+    <div class="overlay">
+      <div class="tech-tags">
+        <span *ngFor="let tech of project.technologies" class="tag">{{ tech }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <span class="type-badge">{{ project.type === 'web' ? 'Development' : 'Design' }}</span>
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.description }}</p>
+
+    <div class="actions">
+      <a *ngIf="project.live_url" [href]="project.live_url" target="_blank" class="btn btn-primary">
+        Látogatás <i class="fas fa-external-link-alt"></i>
+      </a>
+      <a *ngIf="project.figma_url" [href]="project.figma_url" target="_blank" class="btn btn-outline">
+        Figma <i class="fab fa-figma"></i>
+      </a>
+      <a *ngIf="project.github_url" [href]="project.github_url" target="_blank" class="btn btn-icon">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+  </div>
+</div>

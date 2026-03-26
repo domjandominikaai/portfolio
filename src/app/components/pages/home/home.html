@@ -1,0 +1,59 @@
+<div class="hero-container">
+  <div class="ambient-glow"></div>
+  
+  <div class="hero-content">
+    <h1 class="main-title">DOMJÁN <span class="accent">DOMINIKA</span></h1>
+    
+    <img src="home-me.png" alt="Dominika" class="portrait-photo">
+
+    <div class="info-footer">
+      <div class="role-box">
+        <span class="dot"></span>
+        <p>UI/UX DESIGNER & WEB DEVELOPER</p>
+      </div>
+      <p class="tagline">Digitális élmények tervezése és kódolása az ötlettől a megvalósításig.</p>
+    </div>
+  </div>
+
+  <a href="#projects" class="scroll-indicator">
+    <div class="mouse"></div>
+    <p>Görgess le</p>
+  </a>
+</div>
+
+<section id="projects" class="projects-section">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Projektek</h2>
+  </div>
+
+  <div class="projects-grid">
+    
+    <div class="project-card reveal" [routerLink]="['/design-munkak']">
+      <div class="project-image-wrapper">
+        <img src="project1.jpg" alt="Design tervek">
+        <div class="project-overlay">
+          <span>Megtekintés</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <h3>Design tervek</h3>
+        <p>UI/UX Designok Figmában</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal" [routerLink]="['/web-fejlesztes']">
+      <div class="project-image-wrapper">
+        <img src="project2.jpg" alt="Webes projektek">
+        <div class="project-overlay">
+          <span>Megtekintés</span>
+        </div>
+      </div>
+      <div class="project-info">
+        <h3>Webes projektek</h3>
+        <p>Jelenleg is futó fejlesztések és alkalmazások</p>
+      </div>
+    </div>
+
+  </div>
+</section>
